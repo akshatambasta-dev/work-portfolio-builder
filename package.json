@@ -1,0 +1,12 @@
+{
+  "name": "work-portfolio-builder",
+  "version": "1.0.0",
+  "description": "Connects GitHub, Behance, or uploaded college projects into crisp one-page portfolios recruiters can read.",
+  "engines": {
+    "node": ">=18.0.0"
+  },
+  "scripts": {
+    "start": "node server.js"
+  },
+  "license": "MIT"
+}
