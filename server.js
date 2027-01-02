@@ -14,14 +14,22 @@ const STATIC_ALLOWLIST = new Map([
   ['/', 'index.html'],
   ['/index.html', 'index.html'],
   ['/styles.css', 'styles.css'],
-  ['/app.js', 'app.js']
+  ['/app.js', 'app.js'],
+  ['/assets/media/sample-transit-architecture.jpg', 'assets/media/sample-transit-architecture.jpg'],
+  ['/assets/media/sample-metro-minimal.jpg', 'assets/media/sample-metro-minimal.jpg'],
+  ['/assets/media/sample-cli-desk.jpg', 'assets/media/sample-cli-desk.jpg'],
+  ['/assets/media/sample-energy-lab.jpg', 'assets/media/sample-energy-lab.jpg']
 ]);
 
 const MIME_TYPES = {
   '.html': 'text/html; charset=utf-8',
   '.css': 'text/css; charset=utf-8',
   '.js': 'application/javascript; charset=utf-8',
-  '.svg': 'image/svg+xml'
+  '.svg': 'image/svg+xml',
+  '.jpg': 'image/jpeg',
+  '.jpeg': 'image/jpeg',
+  '.png': 'image/png',
+  '.webp': 'image/webp'
 };
 
 function handleRequest(req, res) {

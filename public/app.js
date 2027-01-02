@@ -1,7 +1,7 @@
 (function () {
   'use strict';
 
-  const STORAGE_KEY = 'work_portfolio_builder_state_v1';
+  const STORAGE_KEY = 'work_portfolio_builder_state_v2';
 
   function createSampleState() {
     return {
@@ -29,7 +29,7 @@
           liveUrl: 'https://campus-bus.example.com',
           repoUrl: 'https://github.com/ananya-builds/campus-bus-live',
           stars: 64,
-          coverUrl: '',
+          coverUrl: 'assets/media/sample-transit-architecture.jpg',
           reportName: '',
           visible: true
         },
@@ -44,7 +44,7 @@
           liveUrl: 'https://behance.net/gallery/metro-pass-redesign',
           repoUrl: '',
           stars: 0,
-          coverUrl: '',
+          coverUrl: 'assets/media/sample-metro-minimal.jpg',
           reportName: '',
           visible: true
         },
@@ -59,7 +59,7 @@
           liveUrl: '',
           repoUrl: 'https://github.com/ananya-builds/md-resume-lint',
           stars: 39,
-          coverUrl: '',
+          coverUrl: 'assets/media/sample-cli-desk.jpg',
           reportName: '',
           visible: true
         },
@@ -74,7 +74,7 @@
           liveUrl: '',
           repoUrl: '',
           stars: 0,
-          coverUrl: '',
+          coverUrl: 'assets/media/sample-energy-lab.jpg',
           reportName: 'capstone-energy-report.pdf',
           visible: true
         }
@@ -141,7 +141,11 @@
   function safeUrl(val) {
     const raw = String(val || '').trim();
     if (!raw) return '';
-    if (/^https?:\/\//i.test(raw) || /^data:image\/(png|jpeg|webp);base64,/i.test(raw)) return raw;
+    if (
+      /^https?:\/\//i.test(raw) ||
+      /^data:image\/(png|jpeg|webp);base64,/i.test(raw) ||
+      /^assets\/media\/[a-z0-9._-]+\.(png|jpe?g|webp)$/i.test(raw)
+    ) return raw;
     return '';
   }
 
@@ -481,7 +485,7 @@
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500&family=Newsreader:ital,opsz,wght@0,6..72,400;0,6..72,500;1,6..72,400&display=swap" rel="stylesheet">
 <style>
-:root{--canvas:#F7F5F0;--sheet:#FFFFFF;--muted-bg:#EEEAE1;--ink:#161614;--ink-soft:#5A5852;--ink-muted:#78746B;--rule:#E3DFD6;--accent:#1E4E8C;--success:#236B4E;--font-serif:'Newsreader',Georgia,serif;--font-sans:'DM Sans',-apple-system,sans-serif;--font-mono:'JetBrains Mono',monospace;--radius-sm:6px;--radius-pill:999px}
+:root{--canvas:#F6F4F0;--sheet:#FFFFFF;--muted-bg:#EBE7DF;--ink:#161616;--ink-soft:#4A4946;--ink-muted:#716F6A;--rule:#D9D4CA;--accent:#A63D24;--success:#236B4E;--font-serif:'Newsreader',Georgia,serif;--font-sans:'DM Sans',-apple-system,sans-serif;--font-mono:'JetBrains Mono',monospace;--radius-sm:6px;--radius-pill:999px}
 *{box-sizing:border-box}body{margin:0;padding:32px 16px;background:var(--canvas);color:var(--ink);font-family:var(--font-sans);-webkit-font-smoothing:antialiased}
 .portfolio-sheet{width:min(820px,100%);margin:0 auto;background:var(--sheet);border:1px solid var(--rule);border-radius:var(--radius-sm);padding:clamp(28px,4.5vw,52px);box-shadow:0 12px 36px rgba(22,22,20,.08)}
 .pf-header{display:flex;flex-wrap:wrap;justify-content:space-between;gap:18px 24px;padding-bottom:22px;border-bottom:1.5px solid var(--ink)}

@@ -3,16 +3,16 @@
    ========================================================= */
 
 :root {
-  --canvas: #F7F5F0;
+  --canvas: #F6F4F0;
   --sheet: #FFFFFF;
-  --muted-bg: #EEEAE1;
-  --ink: #161614;
-  --ink-soft: #5A5852;
-  --ink-muted: #78746B;
-  --rule: #E3DFD6;
-  --accent: #1E4E8C;
-  --accent-hover: #163B6B;
-  --accent-soft: rgba(30, 78, 140, 0.08);
+  --muted-bg: #EBE7DF;
+  --ink: #161616;
+  --ink-soft: #4A4946;
+  --ink-muted: #716F6A;
+  --rule: #D9D4CA;
+  --accent: #A63D24;
+  --accent-hover: #852E19;
+  --accent-soft: rgba(166, 61, 36, 0.08);
   --success: #236B4E;
   --warning: #9A5B13;
   --error: #B42318;
@@ -939,6 +939,13 @@ body.is-fullscreen .preview-pane {
   border: 1px solid var(--rule);
   background: var(--canvas);
   display: block;
+  transition: transform 420ms var(--ease-out);
+}
+
+@media (hover: hover) and (pointer: fine) {
+  .pf-project:hover .pf-cover {
+    transform: scale(1.025);
+  }
 }
 
 .pf-project-head {
